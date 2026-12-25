@@ -6,7 +6,9 @@ LtfAudioProProcessor::LtfAudioProProcessor()
     : AudioProcessor (BusesProperties()
         .withInput  ("Input",  juce::AudioChannelSet::stereo(), true)
         .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
-      apvts (*this, nullptr, "PARAMETERS", createParameterLayout())
+      apvts.getRawParameterValue ("drive")->load (
+    std::memory_order_relaxed
+)
 {
     oversampler = std::make_unique<juce::dsp::Oversampling<float>>(
         2, 2, juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR, true);
