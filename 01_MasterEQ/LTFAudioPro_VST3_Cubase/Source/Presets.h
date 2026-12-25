@@ -25,7 +25,7 @@ struct EqPreset
     float dynamicEq;
     float outputGain;
     float sensitivity;
-    BandPreset bands[8];
+    std::array<BandPreset, 8> bands;
 };
 
 inline constexpr std::array<EqPreset, 20> kFactoryPresets {{
