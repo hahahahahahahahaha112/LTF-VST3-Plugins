@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>LTF AUDIO PRO — Standalone ADM Authoring Suite</title>
+<style>
+  :root{--lime:#BFFF00;--bg:#16191d;--panel:#171a1f;--recess:#0e1013;--border:#30363e;--text:#e6eaee;--muted:#8a94a0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0b0d0f;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:12px}
+  .rack{width:100%;max-width:1360px;background:linear-gradient(180deg,#2c3137,#1c2024);border:1px solid #3c434c;border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.75)}
+  .hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:linear-gradient(180deg,#343940,#1e2226);border-bottom:1px solid #0e1013;gap:16px;flex-wrap:wrap}
+  .brand h1{font-size:19px;letter-spacing:.08em;color:#fff}.brand p{font-size:10px;letter-spacing:.14em;color:#9aa3ae}
+  .btn{background:linear-gradient(180deg,#32373e,#1c2025);border:1px solid #101215;color:#cfd5dc;padding:6px 11px;border-radius:4px;font-size:11px;font-weight:600;cursor:pointer}
+  .btn.active{background:linear-gradient(180deg,#d6ff4d,#8fbe00);color:#101504;border-color:#597a00;box-shadow:0 0 12px rgba(191,255,0,.35)}
+  .grid{display:grid;grid-template-columns:260px 1fr 270px;gap:12px;padding:12px}
+  @media(max-width:1024px){.grid{grid-template-columns:1fr}}
+  .mod{background:linear-gradient(180deg,#1d2126,#15181c);border:1px solid var(--border);border-radius:7px;overflow:hidden;display:flex;flex-direction:column}
+  .mh{background:linear-gradient(180deg,#2b3036,#202429);padding:7px 12px;font-size:11px;font-weight:700;letter-spacing:.1em;text-align:center;border-bottom:1px solid #0e1013;color:#d6dce2}
+  .mb{padding:12px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .seg{display:flex;gap:4px}.seg .btn{flex:1;padding:6px 4px;font-size:10px}
+  .lbl{font-size:10px;letter-spacing:.08em;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+  .radar-wrap{position:relative;background:#090b0d;border-radius:4px;min-height:360px;flex:1;overflow:hidden}
+  canvas{width:100%;height:100%;display:block;cursor:grab}
+  .val{font-family:ui-monospace,monospace;font-size:20px;color:var(--lime);font-weight:700}
+  input[type=range]{width:100%;accent-color:var(--lime)}
+  input[type=text]{width:100%;background:#0e1013;border:1px solid #2b3037;color:#eef2f5;padding:5px 8px;border-radius:4px;font-family:ui-monospace,monospace;font-size:12px}
+  .export{width:100%;padding:10px;border:1.5px solid #96c700;background:#1f2714;color:#d7ff54;font-weight:700;letter-spacing:.08em;border-radius:5px;cursor:pointer}
+  .meters{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;height:68px;align-items:end;padding:6px;background:#0c0e10;border-radius:4px}
+  .bar{width:100%;background:linear-gradient(0deg,#169c46 0%,#7ad800 62%,#bfff00 84%,#f0b400 100%);border-radius:2px;transition:height 80ms linear}
+</style>
+</head>
+<body>
+<div class="rack">
+  <div class="hdr">
+    <div class="brand"><h1>LTF AUDIO PRO</h1><p>ADM AUTHORING // DOLBY ATMOS SUITE</p></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn active" id="btnAutoPan">AUTO PAN: ON</button>
+      <button class="btn" id="btnBypass">BYPASS</button>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="mod"><div class="mh">INPUT & FORMAT CONTROLS</div><div class="mb">
+      <div><div class="lbl">FORMAT SELECTOR</div><div class="seg" style="margin-top:6px" id="fmtSeg">
+        <button class="btn" data-fmt="ADM_BWF">ADM BWF</button>
+        <button class="btn" data-fmt="BINARY">BINARY</button>
+        <button class="btn active" data-fmt="AUTO_MODE">AUTO MODE</button>
+      </div></div>
+      <div><div class="lbl">BED CONFIGURATION</div><div class="seg" style="margin-top:6px" id="bedSeg">
+        <button class="btn" data-bed="7.1.2">7.1.2</button>
+        <button class="btn active" data-bed="7.1.4">7.1.4</button>
+        <button class="btn" data-bed="9.1.6">9.1.6</button>
+      </div></div>
+      <div><div class="lbl"><span>INPUT GAIN</span><span id="inGainLbl">0.0 dB</span></div><input id="inGain" type="range" min="-24" max="12" step="0.5" value="0" /></div>
+      <div><div class="lbl"><span>ROOM GAIN</span><span id="roomGainLbl">0.0 dB</span></div><input id="roomGain" type="range" min="-12" max="12" step="0.5" value="0" /></div>
+      <div><div class="lbl"><span>DELAY COMP</span><span id="delayLbl">12 ms</span></div><input id="delayComp" type="range" min="0" max="50" step="1" value="12" /></div>
+    </div></div>
+    <div class="mod"><div class="mh">3D SPATIAL SOUNDSTAGE // OBJECT RADAR</div><div class="mb" style="padding:8px">
+      <div class="radar-wrap"><canvas id="radar"></canvas></div>
+      <div class="lbl"><span>Drag canvas to orbit · Auto-Pan active</span><span id="radarFooter">ACTIVE OBJECTS: 48 // BED CHANNELS: 7.1.4</span></div>
+    </div></div>
+    <div class="mod"><div class="mh">ADM EXPORT & METADATA</div><div class="mb">
+      <div class="lbl"><span>INTEGRATED</span><span>TRUE PEAK</span></div>
+      <div style="display:flex;justify-content:space-between"><span class="val" id="lkfsVal">-18.0</span><span class="val" id="tpVal">-1.0</span></div>
+      <div><div class="lbl">DOLBY ATMOS // <span id="dolbyBed">7.1.4</span></div><div class="lbl" style="margin-top:4px"><span>OBJECTS</span><span id="objCount">48 / 118</span></div></div>
+      <div><div class="lbl">TITLE</div><input id="metaTitle" type="text" value="ATMO_MIX_MASTER" /></div>
+      <div><div class="lbl">ARTIST</div><input id="metaArtist" type="text" value="LTF PRO" /></div>
+      <button class="export" id="btnExport">EXPORT ADM XML</button>
+      <div class="meters" id="meters"></div>
+    </div></div>
+  </div>
+</div>
+<script>
+const STATE = {"params":{"formatMode":"AUTO_MODE","bedConfig":"7.1.4","bedAutoDetect":true,"sampleRate":"48k_24b","sampleRateAuto":true,"roomGain":0,"delayComp":12,"roomAutoCal":true,"roomOutput":"FLAT_SPEAKER","inputGain":0,"autoDetect":true,"autoPan":true,"rendererMode":"INTERNAL","rendererAuto":true,"monitorMode":"BINAURAL_HP","monitorAutoMix":true,"eqLow":0,"eqMid":0,"eqHigh":0,"monitorLevel":2,"binauralDistance":"NEAR","hrtfSensitivity":44,"binauralDepth":56,"rerender51":false,"stereoTrim":0,"downmixMode":"LO_RO","metadataTitle":"ATMO_MIX_MASTER","metadataArtist":"LTF PRO","activeObjectsCount":48},"objects":[{"id":"obj-2","label":"Obj 2","kind":"object","azimuthDeg":0,"elevationDeg":62,"distance":0.86,"energy":0.72,"orbitSpeed":0.14,"phase":0.2,"highlight":"gold"},{"id":"obj-3","label":"Obj 3","kind":"object","azimuthDeg":-38,"elevationDeg":52,"distance":0.82,"energy":0.55,"orbitSpeed":-0.18,"phase":1.1,"highlight":"lime"},{"id":"obj-8","label":"Obj 8","kind":"object","azimuthDeg":2,"elevationDeg":38,"distance":0.65,"energy":0.68,"orbitSpeed":0.12,"phase":2.3,"highlight":"gold"},{"id":"obj-12","label":"Obj 12","kind":"object","azimuthDeg":62,"elevationDeg":36,"distance":0.82,"energy":0.96,"orbitSpeed":0.24,"phase":0.5,"highlight":"gold","selected":true},{"id":"obj-13","label":"Obj 13","kind":"object","azimuthDeg":28,"elevationDeg":48,"distance":0.78,"energy":0.64,"orbitSpeed":-0.16,"phase":3.1,"highlight":"lime"},{"id":"obj-19a","label":"Obj 19","kind":"object","azimuthDeg":-24,"elevationDeg":78,"distance":0.95,"energy":0.58,"orbitSpeed":0.09,"phase":0.7,"highlight":"lime"},{"id":"obj-19b","label":"Obj 19","kind":"object","azimuthDeg":42,"elevationDeg":72,"distance":0.92,"energy":0.6,"orbitSpeed":-0.11,"phase":1.8,"highlight":"emerald"},{"id":"obj-24a","label":"Obj 24","kind":"object","azimuthDeg":-48,"elevationDeg":66,"distance":0.9,"energy":0.52,"orbitSpeed":0.15,"phase":4,"highlight":"lime"},{"id":"obj-24b","label":"Obj 24","kind":"object","azimuthDeg":-74,"elevationDeg":18,"distance":0.84,"energy":0.48,"orbitSpeed":-0.13,"phase":2.6,"highlight":"lime"},{"id":"obj-25","label":"Obj 25","kind":"object","azimuthDeg":-78,"elevationDeg":46,"distance":0.95,"energy":0.62,"orbitSpeed":0.17,"phase":3.7,"highlight":"emerald"},{"id":"obj-27a","label":"Obj 27","kind":"object","azimuthDeg":-102,"elevationDeg":28,"distance":0.94,"energy":0.5,"orbitSpeed":0.14,"phase":0.9,"highlight":"emerald"},{"id":"obj-27b","label":"Obj 27","kind":"object","azimuthDeg":20,"elevationDeg":81,"distance":0.96,"energy":0.54,"orbitSpeed":-0.1,"phase":5.1,"highlight":"lime"},{"id":"obj-28","label":"Obj 28","kind":"object","azimuthDeg":-50,"elevationDeg":38,"distance":0.78,"energy":0.7,"orbitSpeed":0.21,"phase":1.4,"highlight":"lime"},{"id":"obj-30","label":"Obj 30","kind":"object","azimuthDeg":74,"elevationDeg":52,"distance":0.94,"energy":0.66,"orbitSpeed":-0.15,"phase":4.5,"highlight":"emerald"},{"id":"obj-32a","label":"Obj 32","kind":"object","azimuthDeg":98,"elevationDeg":34,"distance":0.95,"energy":0.6,"orbitSpeed":0.13,"phase":2,"highlight":"lime"},{"id":"obj-32b","label":"Obj 32","kind":"object","azimuthDeg":86,"elevationDeg":14,"distance":0.88,"energy":0.72,"orbitSpeed":-0.2,"phase":3.3,"highlight":"lime"},{"id":"bed-c","label":"Bed C","kind":"bed","azimuthDeg":-10,"elevationDeg":22,"distance":0.48,"energy":0.62,"orbitSpeed":0,"phase":0,"highlight":"emerald"},{"id":"bed-ls","label":"Bed Ls","kind":"bed","azimuthDeg":-48,"elevationDeg":6,"distance":0.64,"energy":0.52,"orbitSpeed":0,"phase":0.5,"highlight":"emerald"},{"id":"bed-lfe","label":"Bed Lfe","kind":"bed","azimuthDeg":28,"elevationDeg":8,"distance":0.44,"energy":0.82,"orbitSpeed":0,"phase":1.2,"highlight":"gold"},{"id":"bed-re","label":"Bed Re","kind":"bed","azimuthDeg":62,"elevationDeg":4,"distance":0.66,"energy":0.56,"orbitSpeed":0,"phase":2.1,"highlight":"gold"},{"id":"bed-lrs","label":"Bed Lrs","kind":"bed","azimuthDeg":-138,"elevationDeg":6,"distance":0.74,"energy":0.48,"orbitSpeed":0,"phase":3,"highlight":"emerald"},{"id":"bed-rrs","label":"Bed Rrs","kind":"bed","azimuthDeg":138,"elevationDeg":6,"distance":0.74,"energy":0.51,"orbitSpeed":0,"phase":4,"highlight":"emerald"}]};
+let bypassed = false, autoPan = true, yaw = 0, pitch = 0.34, drag = null;
+const metersEl = document.getElementById('meters');
+for (let i = 0; i < 8; i++) { const b = document.createElement('div'); b.className = 'bar'; b.style.height = '40%'; metersEl.appendChild(b); }
+const bars = [...metersEl.children];
+const canvas = document.getElementById('radar'), ctx = canvas.getContext('2d');
+function resize(){const dpr=window.devicePixelRatio||1;canvas.width=canvas.clientWidth*dpr;canvas.height=canvas.clientHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+window.addEventListener('resize', resize); resize();
+canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw, pitch }; });
+window.addEventListener('pointermove', e => { if (!drag) return; yaw = drag.yaw + (e.clientX - drag.x) * 0.008; pitch = Math.max(-0.2, Math.min(1.1, drag.pitch + (e.clientY - drag.y) * 0.006)); });
+window.addEventListener('pointerup', () => drag = null);
+function proj(az, el, dist, cx, cy, r){
+  const a=az*Math.PI/180,e=el*Math.PI/180,x=dist*Math.cos(e)*Math.sin(a),y=dist*Math.sin(e),z=dist*Math.cos(e)*Math.cos(a);
+  const rx=x*Math.cos(yaw)-z*Math.sin(yaw),rz=x*Math.sin(yaw)+z*Math.cos(yaw);
+  const ry=y*Math.cos(pitch)-rz*Math.sin(pitch),fz=y*Math.sin(pitch)+rz*Math.cos(pitch),s=3.2/(3.2-fz*.52);
+  return {x:cx+rx*r*s,y:cy-ry*r*s};
+}
+let t0 = performance.now();
+function frame(now){
+  const dt = Math.min(0.05,(now-t0)/1000); t0 = now;
+  const w = canvas.clientWidth, h = canvas.clientHeight, cx = w/2, cy = h*0.64, r = Math.min(w*0.38, h*0.52);
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle='rgba(160,185,175,0.18)'; ctx.lineWidth=1;
+  for(const el of [0,20,40,60,80]){ctx.beginPath();for(let a=-180;a<=180;a+=6){const p=proj(a,el,1,cx,cy,r);a===-180?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y)}ctx.stroke()}
+  for(let a=-180;a<180;a+=30){ctx.beginPath();for(let el=0;el<=90;el+=5){const p=proj(a,el,1,cx,cy,r);el===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y)}ctx.stroke()}
+  const origin=proj(0,0,0,cx,cy,r);
+  STATE.objects.forEach((o,i)=>{
+    if(autoPan && !bypassed && o.kind==='object'){o.azimuthDeg+=o.orbitSpeed*dt*24;if(o.azimuthDeg>180)o.azimuthDeg-=360;if(o.azimuthDeg<-180)o.azimuthDeg+=360}
+    const p=proj(o.azimuthDeg,o.elevationDeg,o.distance,cx,cy,r);
+    ctx.strokeStyle=bypassed?'rgba(140,150,160,.25)':'rgba(191,255,0,.35)';ctx.beginPath();ctx.moveTo(origin.x,origin.y);ctx.lineTo(p.x,p.y);ctx.stroke();
+    ctx.fillStyle=o.highlight==='gold'?'#ffd24a':'#bfff00';ctx.beginPath();ctx.arc(p.x,p.y,o.kind==='bed'?4:5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#dbe4d0';ctx.font='10px ui-monospace,monospace';ctx.fillText(o.label,p.x+7,p.y-4);
+  });
+  bars.forEach((b,i)=>{const lvl=bypassed?12:25+Math.abs(Math.sin(now/240+i*.9))*68;b.style.height=lvl+'%'});
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+document.getElementById('btnAutoPan').onclick=e=>{autoPan=!autoPan;e.target.textContent='AUTO PAN: '+(autoPan?'ON':'OFF');e.target.classList.toggle('active',autoPan)};
+document.getElementById('btnBypass').onclick=e=>{bypassed=!bypassed;e.target.classList.toggle('active',bypassed)};
+document.getElementById('inGain').oninput=e=>{STATE.params.inputGain=+e.target.value;document.getElementById('inGainLbl').textContent=(+e.target.value).toFixed(1)+' dB';document.getElementById('lkfsVal').textContent=(-18+STATE.params.inputGain*0.25).toFixed(1)};
+document.getElementById('roomGain').oninput=e=>{STATE.params.roomGain=+e.target.value;document.getElementById('roomGainLbl').textContent=(+e.target.value).toFixed(1)+' dB'};
+document.getElementById('delayComp').oninput=e=>{STATE.params.delayComp=+e.target.value;document.getElementById('delayLbl').textContent=e.target.value+' ms'};
+document.querySelectorAll('#fmtSeg .btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#fmtSeg .btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');STATE.params.formatMode=b.dataset.fmt});
+document.querySelectorAll('#bedSeg .btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#bedSeg .btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');STATE.params.bedConfig=b.dataset.bed;document.getElementById('dolbyBed').textContent=b.dataset.bed;document.getElementById('radarFooter').textContent='ACTIVE OBJECTS: '+STATE.params.activeObjectsCount+' // BED CHANNELS: '+b.dataset.bed});
+document.getElementById('btnExport').onclick=()=>{
+  const title=document.getElementById('metaTitle').value||'ATMO_MIX_MASTER',artist=document.getElementById('metaArtist').value||'LTF PRO';
+  const xml='<?xml version="1.0"?><ebuCoreMain><coreMetadata><title>'+title+'</title><creator>'+artist+'</creator></coreMetadata><ltf bed="'+STATE.params.bedConfig+'" format="'+STATE.params.formatMode+'" /></ebuCoreMain>';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([xml],{type:'application/xml'}));a.download=title+'.adm.xml';a.click();
+};
+</script>
+</body>
+</html>

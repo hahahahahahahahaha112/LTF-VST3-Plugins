@@ -1,0 +1,27 @@
+LTF AUDIO — CLOUD BUILD VST3 WINDOWS x64
+
+Tujuan:
+Membuat lima plugin VST3 Windows x64 menggunakan mesin build cloud GitHub Actions.
+Anda tidak perlu memasang Visual Studio, CMake, Git, JUCE, atau compiler di PC.
+
+LANGKAH:
+1. Masuk ke https://github.com dan buat repository baru (bisa Private).
+2. Upload seluruh ISI folder paket ini ke repository, termasuk folder tersembunyi .github.
+   Pastikan file workflow ada di: .github/workflows/build-vst3-windows.yml
+3. Buka tab Actions pada repository.
+4. Pilih "Build all five LTF VST3 plugins (Windows x64)".
+5. Klik "Run workflow".
+6. Tunggu sampai job build dan combine selesai dengan status hijau.
+7. Pada halaman run yang selesai, unduh artifact:
+   LTF-VST3-Windows-x64-ALL-FIVE
+8. Ekstrak ZIP artifact. Di dalamnya terdapat lima bundle .vst3.
+9. Salin setiap folder .vst3 (jangan hanya file di dalamnya) ke:
+   C:\Program Files\Common Files\VST3
+10. Buka Cubase > Studio > VST Plug-in Manager > Rescan All.
+
+CATATAN:
+- Ini adalah paket sumber + workflow cloud, bukan file binary VST3 jadi.
+- GitHub Actions menjalankan kompilasi Windows x64 secara online.
+- Workflow mengambil JUCE dari repositori resmi saat build, sehingga koneksi internet di runner diperlukan.
+- Jika salah satu proyek gagal dikompilasi, buka log job terkait; jangan menganggap kelima plugin sudah berhasil.
+- Plugin harus diuji di Cubase sebelum dipakai untuk sesi produksi.

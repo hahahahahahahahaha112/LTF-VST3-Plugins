@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ebuCoreMain xmlns="urn:ebu:metadata-schema:ebuCore_2016">
+  <coreMetadata>
+    <title><dc:title>ATMO_MIX_MASTER</dc:title></title>
+    <creator><contactDetails><name>LTF PRO</name></contactDetails></creator>
+    <format>
+      <audioFormatExtended version="ITU-R_BS.2076-2">
+        <audioProgramme audioProgrammeID="APR_1001" audioProgrammeName="ATMO_MIX_MASTER">
+          <loudnessMetadata>
+            <integratedLoudness>-18.0</integratedLoudness>
+            <maxTruePeak>-1.0</maxTruePeak>
+          </loudnessMetadata>
+        </audioProgramme>
+        <audioContent audioContentID="ACO_1001" audioContentName="Bed_7.1.4">
+          <dialogue mixedContentKind="0">0</dialogue>
+        </audioContent>
+    <audioObject audioObjectID="AO_1001" audioObjectName="Obj 2">
+      <position coordinate="azimuth">0.0</position>
+      <position coordinate="elevation">62.0</position>
+      <position coordinate="distance">0.86</position>
+      <gain gainUnit="dB">0.0</gain>
+    </audioObject>
+    <audioObject audioObjectID="AO_1002" audioObjectName="Obj 3">
+      <position coordinate="azimuth">-38.0</position>
+      <position coordinate="elevation">52.0</position>
+      <position coordinate="distance">0.82</position>
+      <gain gainUnit="dB">0.0</gain>
+    </audioObject>
+    <audioObject audioObjectID="AO_1003" audioObjectName="Obj 8">
+      <position coordinate="azimuth">2.0</position>
+      <position coordinate="elevation">38.0</position>
+      <position coordinate="distance">0.65</position>
+      <gain gainUnit="dB">0.0</gain>
+    </audioObject>
+    <audioObject audioObjectID="AO_1004" audioObjectName="Obj 12">
+      <position coordinate="azimuth">62.0</position>
+      <position coordinate="elevation">36.0</position>
+      <position coordinate="distance">0.82</position>
+      <gain gainUnit="dB">0.0</gain>
+    </audioObject>
+    <audioObject audioObjectID="AO_1005" audioObjectName="Obj 13">
+      <position coordinate="azimuth">28.0</position>
+      <position coordinate="elevation">48.0</position>
+      <position coordinate="distance">0.78</position>
+      <gain gainUnit="dB">0.0</gain>
+    </audioObject>
+    <audioObject audioObjectID="AO_1006" audioObjectName="Obj 19">
+      <position coordinate="azimuth">-24.0</position>
+      <position coordinate="elevation">78.0</position>
+      <position coordinate="distance">0.95</position>
+      <gain gainUnit="dB">0.0</gain>
+    </audioObject>
+    <audioObject audioObjectID="AO_1007" audioObjectName="Obj 19">
+      <position coordinate="azimuth">42.0</position>
+      <position coordinate="elevation">72.0</position>
+      <position coordinate="distance">0.92</position>
+      <gain gainUnit="dB">0.0</gain>
+    </audioObject>
+    <audioObject audioObjectID="AO_1008" audioObjectName="Obj 24">
+      <position coordinate="azimuth">-48.0</position>
+      <position coordinate="elevation">66.0</position>
+      <position coordinate="distance">0.90</position>
+      <gain gainUnit="dB">0.0</gain>
+    </audioObject>
+    <audioObject audioObjectID="AO_1009" audioObjectName="Obj 24">
+      <position coordinate="azimuth">-74.0</position>
+      <position coordinate="elevation">18.0</position>
+      <position coordinate="distance">0.84</position>
+      <gain gainUnit="dB">0.0</gain>
+    </audioObject>
+    <audioObject audioObjectID="AO_1010" audioObjectName="Obj 25">
+      <position coordinate="azimuth">-78.0</position>
+      <position coordinate="elevation">46.0</position>
+      <position coordinate="distance">0.95</position>
+      <gain gainUnit="dB">0.0</gain>
+    </audioObject>
+    <audioObject audioObjectID="AO_1011" audioObjectName="Obj 27">
+      <position coordinate="azimuth">-102.0</position>
+      <position coordinate="elevation">28.0</position>
+      <position coordinate="distance">0.94</position>
+      <gain gainUnit="dB">0.0</gain>
+    </audioObject>
+    <audioObject audioObjectID="AO_1012" audioObjectName="Obj 27">
+      <position coordinate="azimuth">20.0</position>
+      <position coordinate="elevation">81.0</position>
+      <position coordinate="distance">0.96</position>
+      <gain gainUnit="dB">0.0</gain>
+    </audioObject>
+    <audioObject audioObjectID="AO_1013" audioObjectName="Obj 28">
+      <position coordinate="azimuth">-50.0</position>
+      <position coordinate="elevation">38.0</position>
+      <position coordinate="distance">0.78</position>
+      <gain gainUnit="dB">0.0</gain>
+    </audioObject>
+    <audioObject audioObjectID="AO_1014" audioObjectName="Obj 30">
+      <position coordinate="azimuth">74.0</position>
+      <position coordinate="elevation">52.0</position>
+      <position coordinate="distance">0.94</position>
+      <gain gainUnit="dB">0.0</gain>
+    </audioObject>
+    <audioObject audioObjectID="AO_1015" audioObjectName="Obj 32">
+      <position coordinate="azimuth">98.0</position>
+      <position coordinate="elevation">34.0</position>
+      <position coordinate="distance">0.95</position>
+      <gain gainUnit="dB">0.0</gain>
+    </audioObject>
+    <audioObject audioObjectID="AO_1016" audioObjectName="Obj 32">
+      <position coordinate="azimuth">86.0</position>
+      <position coordinate="elevation">14.0</position>
+      <position coordinate="distance">0.88</position>
+      <gain gainUnit="dB">0.0</gain>
+    </audioObject>
+      </audioFormatExtended>
+    </format>
+  </coreMetadata>
+  <ltfAuthoringSuite generator="LTF AUDIO PRO" formatMode="AUTO_MODE" sampleRate="48000" bitDepth="24" bedConfig="7.1.4" bedChannels="12" exportedAt="2026-12-19T22:59:16.941Z" />
+</ebuCoreMain>

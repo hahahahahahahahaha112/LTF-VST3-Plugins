@@ -1,0 +1,51 @@
+MIXBRIDGE AUTOMIX (VST3)
+CARA PASANG (UNTUK PEMULA)
+==========================================
+
+WINDOWS
+  1. Ekstrak ZIP ini ke folder biasa (misal C:\MixBridge).
+  2. Klik ganda  INSTALL_WINDOWS.bat
+  3. Klik "Yes" saat diminta izin Administrator.
+  4. Tunggu sampai muncul tulisan [SUKSES]. (Pertama kali bisa 10-30 menit.)
+
+MAC
+  1. Klik ganda  INSTALL_MAC.command
+     (Jika diblokir: klik kanan > Open > Open.)
+  2. Tunggu sampai muncul tulisan [SUKSES].
+
+SETELAH TERPASANG
+  Buka Cubase > Studio > VST Plug-in Manager > klik Rescan All.
+  Cari "MixBridge AutoMix" di kategori Dynamics / EQ / Mastering.
+
+CARA PAKAI
+  Pasang di Stereo Out (Master) atau insert track, putar bagian chorus lagu,
+  pilih genre target, lalu klik "Analisis & Auto-Mix".
+
+------------------------------------------
+UNTUK DEVELOPER: MEMBUAT Setup.exe / .pkg UNTUK DIBAGIKAN
+------------------------------------------
+Cara termudah (tanpa compile di komputer sendiri):
+  1. Upload proyek ke GitHub (folder .github sudah ada di dalam ZIP).
+  2. Buka tab Actions > Build Installer > Run workflow.
+  3. Unduh hasilnya: MixBridgeAutoMix_Setup.exe (Windows) dan
+     MixBridgeAutoMix_macOS.pkg (macOS). Pengguna cukup klik ganda.
+
+Cara manual di Windows:
+  1. Jalankan INSTALL_WINDOWS.bat sekali (membuat folder build).
+  2. Pasang Inno Setup (jrsoftware.org), buka installer_windows.iss, tekan Compile.
+  3. Hasil: installer_output\MixBridgeAutoMix_Setup.exe
+
+Catatan: installer tanpa tanda tangan digital akan memunculkan peringatan
+"Windows protected your PC" (klik More info > Run anyway) atau Gatekeeper di Mac
+(klik kanan > Open). Untuk menghilangkannya perlu sertifikat code-signing berbayar.
+
+------------------------------------------
+LOGO & IKON
+------------------------------------------
+  - Setup.exe (Windows) menampilkan logo di halaman sambutan, halaman
+    loading instalasi, dan ikon file Setup.
+  - Aplikasi terpasang + shortcut di Desktop dan Start Menu memakai ikon logo.
+  - Installer Mac (.pkg) memakai logo sebagai latar jendela instalasi.
+  - Untuk mengganti logo: timpa file di folder Assets/ dan installer_assets/.
+  - INSTALL_WINDOWS.bat (cara cepat tanpa Setup.exe) hanya membuat shortcut
+    berlogo; halaman loading berlogo hanya ada di Setup.exe hasil Inno Setup.

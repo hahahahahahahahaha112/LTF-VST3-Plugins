@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>LTF AUDIO PRO ATMOS</title>
+    <background file="mac_background.png" alignment="center" scaling="proportional"/>
+    <background-darkAqua file="mac_background.png" alignment="center" scaling="proportional"/>
+    <options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <choices-outline>
+        <line choice="all"/>
+    </choices-outline>
+    <choice id="all" title="LTF AUDIO PRO ATMOS">
+        <pkg-ref id="com.ltfaudio.ltfaudioproatmos.vst"/>
+        <pkg-ref id="com.ltfaudio.ltfaudioproatmos.app"/>
+    </choice>
+    <pkg-ref id="com.ltfaudio.ltfaudioproatmos.vst" version="1.0.0" onConclusion="none">vst.pkg</pkg-ref>
+    <pkg-ref id="com.ltfaudio.ltfaudioproatmos.app" version="1.0.0" onConclusion="none">app.pkg</pkg-ref>
+</installer-gui-script>

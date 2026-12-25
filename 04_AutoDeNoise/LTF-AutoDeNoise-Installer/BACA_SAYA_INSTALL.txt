@@ -1,0 +1,47 @@
+LTF AUDIO PRO - AUTO DE-NOISE
+CARA PASANG (UNTUK PEMULA)
+==========================================
+
+WINDOWS
+  1. Klik ganda  INSTALL_WINDOWS.bat
+  2. Klik "Yes" saat diminta izin Administrator.
+  3. Tunggu sampai muncul tulisan [SUKSES]. (Pertama kali bisa 10-30 menit.)
+
+MAC
+  1. Klik ganda  INSTALL_MAC.command
+     (Jika diblokir: klik kanan > Open > Open.)
+  2. Tunggu sampai muncul tulisan [SUKSES].
+
+SETELAH TERPASANG
+  Buka Cubase > Studio > VST Plug-in Manager > klik Rescan.
+  Plugin ada di kategori "Restoration".
+
+------------------------------------------
+UNTUK DEVELOPER: MEMBUAT Setup.exe / .pkg UNTUK DIBAGIKAN
+------------------------------------------
+Cara termudah (tanpa compile di komputer sendiri):
+  1. Upload proyek ke GitHub.
+  2. Pindahkan build-installer.yml ke  .github/workflows/
+  3. Buka tab Actions > Build Installer > Run workflow.
+  4. Unduh hasilnya: LTF_AutoDeNoise_Setup.exe (Windows) dan
+     LTF_AutoDeNoise_macOS.pkg (macOS). Pengguna cukup klik ganda.
+
+Cara manual di Windows:
+  1. Jalankan INSTALL_WINDOWS.bat sekali (membuat folder build).
+  2. Pasang Inno Setup (jrsoftware.org), buka installer_windows.iss, tekan Compile.
+  3. Hasil: installer_output\LTF_AutoDeNoise_Setup.exe
+
+Catatan: installer tanpa tanda tangan digital akan memunculkan peringatan
+"Windows protected your PC" (klik More info > Run anyway) atau Gatekeeper di Mac
+(klik kanan > Open). Untuk menghilangkannya perlu sertifikat code-signing berbayar.
+
+------------------------------------------
+LOGO & IKON
+------------------------------------------
+  - Setup.exe (Windows) menampilkan logo LTF di halaman sambutan, halaman
+    loading instalasi, dan ikon file Setup.
+  - Aplikasi terpasang + shortcut di Desktop dan Start Menu memakai ikon logo LTF.
+  - Installer Mac (.pkg) memakai logo LTF sebagai latar jendela instalasi.
+  - Untuk mengganti logo: timpa file di folder Assets/ dan installer_assets/.
+  - INSTALL_WINDOWS.bat (cara cepat tanpa Setup.exe) hanya membuat shortcut
+    berlogo; halaman loading berlogo hanya ada di Setup.exe hasil Inno Setup.
