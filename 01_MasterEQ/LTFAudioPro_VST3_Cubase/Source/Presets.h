@@ -25,10 +25,10 @@ struct EqPreset
     float dynamicEq;
     float outputGain;
     float sensitivity;
-    std::array<BandPreset, 8> bands;
+    BandPreset bands[8];
 };
 
-inline constexpr std::array<EqPreset, 20> kFactoryPresets { {
+inline const std::array<EqPreset, 20> kFactoryPresets = {{
     { "gtr-clean", "guitars", "GTR - Clean Glass", 85.0f, true, 16500.0f, false, 0.90f, 42.0f, 0.00f, 58.0f,
         {
             { 85.0f, -2.00f, 1.10f, 0, true },
