@@ -1,0 +1,80 @@
+
+name: Build all five LTF VST3 plugins (Windows x64)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - source: 01_MasterEQ/LTFAudioPro_VST3_Cubase
+            target: LTFAudioProEQ_VST3
+            artifact: VST3-MasterEQ
+          - source: 02_Atmos/LTF-AudioPro-Atmos-Installer
+            target: LTFAudioPro_VST3
+            artifact: VST3-Atmos
+          - source: 03_ChannelStrip/LTF-AUDIO-PRO-Installer
+            target: LTF_AUDIO_PRO_VST3
+            artifact: VST3-Channel-Strip
+          - source: 04_AutoDeNoise/LTF-AutoDeNoise-Installer
+            target: LtfAudioProAutoDeNoise_VST3
+            artifact: VST3-Auto-DeNoise
+          - source: 05_MixBridge_AutoMix/MixBridge-AutoMix-Installer
+            target: MixBridgeAutoMix_VST3
+            artifact: VST3-MixBridge-AutoMix
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Configure
+        shell: pwsh
+        run: cmake -S "${{ matrix.source }}" -B "build/${{ matrix.artifact }}" -G "Visual Studio 17 2022" -A x64
+
+      - name: Compile VST3
+        shell: pwsh
+        run: cmake --build "build/${{ matrix.artifact }}" --config Release --target "${{ matrix.target }}" --parallel
+
+      - name: Collect VST3 bundle
+        shell: pwsh
+        run: |
+          $found = Get-ChildItem -Path "build/${{ matrix.artifact }}" -Directory -Filter "*.vst3" -Recurse | Select-Object -First 1
+          if (-not $found) {
+            throw "Build selesai tetapi bundle .vst3 tidak ditemukan."
+          }
+          New-Item -ItemType Directory -Force -Path "out/${{ matrix.artifact }}" | Out-Null
+          Copy-Item -LiteralPath $found.FullName -Destination "out/${{ matrix.artifact }}/" -Recurse
+
+      - name: Upload compiled plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: out/${{ matrix.artifact }}
+          if-no-files-found: error
+          retention-days: 14
+
+  combine:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - name: Download five VST3 bundles
+        uses: actions/download-artifact@v4
+        with:
+          pattern: VST3-*
+          path: LTF-VST3-Windows
+          merge-multiple: false
+
+      - name: Upload one combined package
+        uses: actions/upload-artifact@v4
+        with:
+          name: LTF-VST3-Windows-x64-ALL-FIVE
+          path: LTF-VST3-Windows
+          if-no-files-found: error
+          retention-days: 14
