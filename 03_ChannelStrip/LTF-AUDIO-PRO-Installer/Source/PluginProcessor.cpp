@@ -93,15 +93,15 @@ float LtfAudioProProcessor::saturate (float x, float drive, float warmth, bool t
 
 void LtfAudioProProcessor::updateFilters()
 {
-    const float lowG  = *apvts.getRawParameterValue ("eqLowOn") > 0.5f ? *apvts.getRawParameterValue ("eqLowGain") : 0.0f;
-    const float lmG   = *apvts.getRawParameterValue ("eqLmOn")  > 0.5f ? *apvts.getRawParameterValue ("eqLmGain")  : 0.0f;
-    const float hmG   = *apvts.getRawParameterValue ("eqHmOn")  > 0.5f ? *apvts.getRawParameterValue ("eqHmGain")  : 0.0f;
-    const float hiG   = *apvts.getRawParameterValue ("eqHiOn")  > 0.5f ? *apvts.getRawParameterValue ("eqHiGain")  : 0.0f;
+    const float lowG  = apvts.getRawParameterValue ("eqLowOn")->load()  > 0.5f ? apvts.getRawParameterValue ("eqLowGain")->load()  : 0.0f;
+    const float lmG   = apvts.getRawParameterValue ("eqLmOn")->load()   > 0.5f ? apvts.getRawParameterValue ("eqLmGain")->load()   : 0.0f;
+    const float hmG   = apvts.getRawParameterValue ("eqHmOn")->load()   > 0.5f ? apvts.getRawParameterValue ("eqHmGain")->load()   : 0.0f;
+    const float hiG   = apvts.getRawParameterValue ("eqHiOn")->load()   > 0.5f ? apvts.getRawParameterValue ("eqHiGain")->load()   : 0.0f;
 
-    *eqLow.state     = *juce::dsp::IIR::Coefficients<float>::makeLowShelf  (currentSampleRate, *apvts.getRawParameterValue ("eqLowFreq"), 0.72f, juce::Decibels::decibelsToGain (lowG));
-    *eqLowMid.state  = *juce::dsp::IIR::Coefficients<float>::makePeakFilter(currentSampleRate, *apvts.getRawParameterValue ("eqLmFreq"),  1.35f, juce::Decibels::decibelsToGain (lmG));
-    *eqHighMid.state = *juce::dsp::IIR::Coefficients<float>::makePeakFilter(currentSampleRate, *apvts.getRawParameterValue ("eqHmFreq"),  1.10f, juce::Decibels::decibelsToGain (hmG));
-    *eqHigh.state    = *juce::dsp::IIR::Coefficients<float>::makeHighShelf (currentSampleRate, *apvts.getRawParameterValue ("eqHiFreq"),  0.78f, juce::Decibels::decibelsToGain (hiG));
+    *eqLow.state     = *juce::dsp::IIR::Coefficients<float>::makeLowShelf  (currentSampleRate, apvts.getRawParameterValue ("eqLowFreq")->load(), 0.72f, juce::Decibels::decibelsToGain (lowG));
+    *eqLowMid.state  = *juce::dsp::IIR::Coefficients<float>::makePeakFilter(currentSampleRate, apvts.getRawParameterValue ("eqLmFreq")->load(),  1.35f, juce::Decibels::decibelsToGain (lmG));
+    *eqHighMid.state = *juce::dsp::IIR::Coefficients<float>::makePeakFilter(currentSampleRate, apvts.getRawParameterValue ("eqHmFreq")->load(),  1.10f, juce::Decibels::decibelsToGain (hmG));
+    *eqHigh.state    = *juce::dsp::IIR::Coefficients<float>::makeHighShelf (currentSampleRate, apvts.getRawParameterValue ("eqHiFreq")->load(),  0.78f, juce::Decibels::decibelsToGain (hiG));
 }
 
 void LtfAudioProProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
@@ -113,7 +113,7 @@ void LtfAudioProProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce:
     meterInL.store (juce::Decibels::gainToDecibels (buffer.getRMSLevel (0, 0, numSamples), -60.0f));
     meterInR.store (juce::Decibels::gainToDecibels (buffer.getRMSLevel (1, 0, numSamples), -60.0f));
 
-    if (*apvts.getRawParameterValue ("bypass") > 0.5f)
+    if (apvts.getRawParameterValue ("bypass")->load() > 0.5f)
     {
         meterOutL.store (meterInL.load());
         meterOutR.store (meterInR.load());
@@ -124,15 +124,15 @@ void LtfAudioProProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce:
     dryBuffer.makeCopyOf (buffer, true);
     updateFilters();
 
-    const float drive    = *apvts.getRawParameterValue ("drive");
-    const float trimGain = juce::Decibels::decibelsToGain (*apvts.getRawParameterValue ("trim")
-                         + (*apvts.getRawParameterValue ("boost") > 0.5f ? 6.0f : 0.0f));
-    const float warmth   = *apvts.getRawParameterValue ("warmth");
-    const bool  tubeMode = *apvts.getRawParameterValue ("tubeMode") > 0.5f;
-    const bool  osOn     = *apvts.getRawParameterValue ("oversampling") > 0.5f;
-    const float outGain  = juce::Decibels::decibelsToGain (*apvts.getRawParameterValue ("output"));
-    const float makeup   = juce::Decibels::decibelsToGain (*apvts.getRawParameterValue ("compMakeup"));
-    const float mix      = *apvts.getRawParameterValue ("mix") * 0.01f;
+    const float drive    = apvts.getRawParameterValue ("drive")->load();
+    const float trimGain = juce::Decibels::decibelsToGain (apvts.getRawParameterValue ("trim")->load()
+                         + (apvts.getRawParameterValue ("boost")->load() > 0.5f ? 6.0f : 0.0f));
+    const float warmth   = apvts.getRawParameterValue ("warmth")->load();
+    const bool  tubeMode = apvts.getRawParameterValue ("tubeMode")->load() > 0.5f;
+    const bool  osOn     = apvts.getRawParameterValue ("oversampling")->load() > 0.5f;
+    const float outGain  = juce::Decibels::decibelsToGain (apvts.getRawParameterValue ("output")->load());
+    const float makeup   = juce::Decibels::decibelsToGain (apvts.getRawParameterValue ("compMakeup")->load());
+    const float mix      = apvts.getRawParameterValue ("mix")->load() * 0.01f;
 
     buffer.applyGain (trimGain);
 
@@ -145,11 +145,11 @@ void LtfAudioProProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce:
     eqHigh.process (ctx);
 
     // Compressor Stage
-    const float scOffset = *apvts.getRawParameterValue ("sidechain") > 0.5f ? 3.5f : 0.0f;
-    compressor.setThreshold (juce::jlimit (-40.0f, 0.0f, *apvts.getRawParameterValue ("compThresh") + scOffset));
-    compressor.setRatio (*apvts.getRawParameterValue ("compRatio"));
-    compressor.setAttack (*apvts.getRawParameterValue ("compAttack"));
-    compressor.setRelease (*apvts.getRawParameterValue ("compRelease"));
+    const float scOffset = apvts.getRawParameterValue ("sidechain")->load() > 0.5f ? 3.5f : 0.0f;
+    compressor.setThreshold (juce::jlimit (-40.0f, 0.0f, apvts.getRawParameterValue ("compThresh")->load() + scOffset));
+    compressor.setRatio (apvts.getRawParameterValue ("compRatio")->load());
+    compressor.setAttack (apvts.getRawParameterValue ("compAttack")->load());
+    compressor.setRelease (apvts.getRawParameterValue ("compRelease")->load());
     compressor.process (ctx);
     buffer.applyGain (makeup);
 
